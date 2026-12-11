@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Search Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 2rem;
+      max-width: 560px;
+    }
+    .privacy-line {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: #222;
+    }
+    .search-row {
+      margin-bottom: 0.5rem;
+    }
+    label.search-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .search-box {
+      width: 100%;
+      font-size: 1rem;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      min-width: 0;
+    }
+    .chip {
+      display: inline-block;
+      background: #f0f0f0;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+    .chip:hover {
+      background: #e0e0f0;
+    }
+    .engine-row {
+      margin-bottom: 0.5rem;
+    }
+    label.engine-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    select.engine-select {
+      width: 100%;
+      font-size: 1rem;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .preview-line {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .preview-note {
+      font-size: 0.85rem;
+      color: #444;
+      margin-top: 0.25rem;
+    }
+    button.open-button {
+      font-size: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button.open-button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <p class="privacy-line">This page sends nothing anywhere — nothing leaves this page until you press Open.</p>
+
+  <label class="search-label" for="search">What are you shopping for?</label>
+  <div class="search-row">
+    <input type="text" id="search" class="search-box" autocomplete="off" placeholder="">
+    <div class="preview-line" id="preview"></div>
+    <div class="preview-note" id="preview-note"></div>
+  </div>
+
+  <div>
+    <span class="chip" tabindex="0" role="button">Try: office chair under $300 with good reviews.</span>
+  </div>
+
+  <div class="engine-row">
+    <label class="engine-label" for="engine">Search in:</label>
+    <select id="engine" class="engine-select">
+      <option value="https://www.google.com/search?q=" selected>Google</option>
+      <option value="https://www.bing.com/search?q=">Bing</option>
+      <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+    </select>
+  </div>
+
+  <button class="open-button" id="open">Open results in Google</button>
+
+  <script>
+    (function() {
+      const input = document.getElementById('search');
+      const chip = document.querySelector('.chip');
+      const engineSelect = document.getElementById('engine');
+      const openBtn = document.getElementById('open');
+      const preview = document.getElementById('preview');
+      const previewNote = document.getElementById('preview-note');
+
+      // Keep truly blank on load and after bfcache restore
+      input.value = '';
+      preview.textContent = '';
+      previewNote.textContent = '';
+
+      // Chip fills the box and updates preview
+      chip.addEventListener('click', () => {
+        input.value = 'office chair under $300 with good reviews.';
+        updatePreview();
+        updateButtonLabel();
+      });
+
+      // Update preview and button label when input changes
+      input.addEventListener('input', () => {
+        updatePreview();
+        updateButtonLabel();
+      });
+
+      // Update button text when engine changes
+      engineSelect.addEventListener('change', () => {
+        updatePreview();
+        updateButtonLabel();
+      });
+
+      function rewriteQuery(plain) {
+        if (!plain.trim()) return '';
+        const q = plain.trim();
+        const engine = engineSelect.value;
+        let rewritten = q;
+
+        if (engine.includes('google.com')) {
+          rewritten = `"${q}" intitle:reviews inurl:reviews`;
+        } else if (engine.includes('bing.com')) {
+          rewritten = `"${q}" intitle:reviews`;
+        } else if (engine.includes('duckduckgo.com')) {
+          rewritten = `!shop ${q} reviews`;
+        }
+        return rewritten;
+      }
+
+      function updatePreview() {
+        const plain = input.value;
+        const rewritten = rewriteQuery(plain);
+        if (rewritten) {
+          preview.textContent = rewritten;
+          if (engineSelect.value.includes('google.com')) {
+            previewNote.textContent = 'Added quotes, intitle: and inurl: so the search finds pages that mention reviews.';
+          } else if (engineSelect.value.includes('bing.com')) {
+            previewNote.textContent = 'Added quotes and intitle: so the search finds pages that mention reviews.';
+          } else if (engineSelect.value.includes('duckduckgo.com')) {
+            previewNote.textContent = 'Added !shop and the word reviews so the search finds shopping pages that mention reviews.';
+          }
+        } else {
+          preview.textContent = '';
+          previewNote.textContent = '';
+        }
+      }
+
+      function updateButtonLabel() {
+        const label = engineSelect.options[engineSelect.selectedIndex].text;
+        openBtn.textContent = `Open results in ${label}`;
+      }
+
+      // Open results in new tab when button pressed
+      openBtn.addEventListener('click', () => {
+        const base = engineSelect.value;
+        const rewritten = rewriteQuery(input.value.trim());
+        if (rewritten) {
+          window.open(`${base}${encodeURIComponent(rewritten)}`, '_blank');
+        }
+      });
+
+      // Handle pageshow for bfcache: clear restored text
+      window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+          input.value = '';
+          preview.textContent = '';
+          previewNote.textContent = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

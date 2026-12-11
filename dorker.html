@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dork Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      margin: 2rem 1rem;
+      max-width: 50ch;
+    }
+    .box {
+      width: 100%;
+      min-height: 4rem;
+      border: 1px solid #999;
+      border-radius: 4px;
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    .chip {
+      display: inline-block;
+      background: #e0e0e0;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip:hover {
+      background: #d0d0d0;
+    }
+    .hint {
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .quiet-hint {
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<p><strong>This page sends nothing anywhere.</strong></p>
+
+<p>Type or tap an example:</p>
+
+<textarea id="input" class="box" placeholder="" autocomplete="off" aria-label="Search dork text box"></textarea>
+
+<p>
+  <span class="chip" id="example">Try: office chair under $300 with good reviews</span>
+</p>
+
+<div id="breakdown" class="hint" aria-live="polite">
+  Type something to see a plain-English breakdown.
+</div>
+
+<div id="quietHint" class="quiet-hint">
+  I haven't spotted a budget or review angle yet — keep going.
+</div>
+
+<script>
+  const input = document.getElementById('input');
+  const example = document.getElementById('example');
+  const breakdown = document.getElementById('breakdown');
+  const quietHint = document.getElementById('quietHint');
+
+  // Always start blank, even if browser tries to restore
+  window.addEventListener('load', () => {
+    input.value = '';
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) input.value = '';
+  });
+
+  example.addEventListener('click', () => {
+    input.value = example.textContent.replace('Try: ', '');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  input.addEventListener('input', () => {
+    const text = input.value.trim();
+    if (text === '') {
+      breakdown.textContent = 'Type something to see a plain-English breakdown.';
+      quietHint.style.display = 'none';
+      return;
+    }
+
+    // Look for budget or review patterns
+    const hasBudget = /\bbudget\b/i.test(text);
+    const hasReview = /\breviews?\b/i.test(text);
+
+    if (hasBudget) {
+      breakdown.textContent = 'I see a budget mention. This could be useful for finding budget-related documents or discussions.';
+      quietHint.style.display = 'none';
+    } else if (hasReview) {
+      breakdown.textContent = 'I see a review mention. This could help locate review pages or feedback sections.';
+      quietHint.style.display = 'none';
+    } else {
+      breakdown.textContent = '';
+      quietHint.style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>
