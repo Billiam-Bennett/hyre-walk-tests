@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Door Demo — Fake Cost Meter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Front door demo, with a fake cost meter</h1>
+    <p class="intro">This is a demo page. No real model is called and nothing leaves this page — every cost number is fake and is counted right here on your screen. Two pricing doors are on this page: a simple monthly one, and a bring-your-own-key one where model cost is $0. The fake meter also has a hard cap: when the fake month total reaches $1.00, Send is refused dead.</p>
+  </header>
+
+  <section class="meter" id="meterBox">
+    <h2>Fake cost meter</h2>
+    <p class="meter-label">Every number in this box is fake.</p>
+    <div class="meter-track">
+      <div class="meter-fill" id="meterFill"></div>
+      <div class="meter-range"></div>
+      <div class="meter-capmark"></div>
+    </div>
+    <p class="meter-numbers" id="meterNumbers">Fake month total: $0.00 — normal range for a month: $0.27 to $0.57 — fake hard cap: $1.00.</p>
+    <p class="meter-status" id="meterStatus">Where the fake total stands: $0.00 — below the normal range ($0.27 to $0.57).</p>
+    <p class="warn" id="meterWarn" hidden></p>
+    <p class="cap" id="meterCap" hidden></p>
+    <p class="mode-line" id="modeLine"></p>
+    <p class="hint">This meter counts fake tokens each time you press Send. In the simple monthly door, each Send adds its fake cost to the running total; in the bring-your-own-key door, each Send adds $0.00, because “Your key — we charge $0 for models.” The shaded band on the bar is the normal range for a month, $0.27 to $0.57. When the fake total climbs above $0.57, the bar turns amber and the amber heavy-use warning line in this box appears on its own, right after that Send — it is a warning only and does not stop anything. The red tick at the right end of the bar is the $1.00 fake hard cap. When the running fake total reaches $1.00, Send is refused dead: a plain refusal message appears next to the Send button, the total does not move, and no receipt is written. Huge-paste edge, stated plainly: one very big Send can jump the total past $1.00 in a single step — that crossing Send still counts, and from then on every Send is refused dead with the total frozen. Everything here stays on this page.</p>
+    <p class="reload-note">Fake demo — reload resets this meter to $0.00. That is fine for this labeled fake demo, but it also means anything that lives only on a page can be wiped by reloading the page.</p>
+  </section>
+
+  <section class="mode">
+    <h2>Which pricing door are you using?</h2>
+    <p class="hint">Both doors are settled for this demo. Tap one of the two buttons below — the fake meter above stays visible and keeps running underneath either door.</p>
+    <div class="examples">
+      <button type="button" id="modeMonthly" class="mode-btn active" aria-pressed="true">Simple monthly — we run the model</button>
+      <button type="button" id="modeByok" class="mode-btn" aria-pressed="false">Bring your own key — $0 for models</button>
+    </div>
+    <p class="hint">The first button opens the simple monthly door: we set up and manage the model, and every Send adds its fake cost to the meter. The second button opens your own key — “Your key — we charge $0 for models” — so every Send adds $0.00 and the meter says that in plain words. The line inside the meter box says which door is open right now.</p>
+  </section>
+
+  <section class="ask">
+    <h2>Your question</h2>
+    <label for="question">The one question you are sending in this demo</label>
+    <textarea id="question" rows="4" placeholder="Type your question here, or tap an example below"></textarea>
+    <p class="hint">Type one question, or tap one of the example buttons under this box to fill it in — then press Send.</p>
+    <div class="examples">
+      <button type="button" id="ex1">Fill in: plan my Saturday</button>
+      <button type="button" id="ex2">Fill in: one big paste (lands past $0.57, so the amber warning shows)</button>
+    </div>
+    <p class="hint">These buttons only fill the box above with ready-made text, so you can try Send without inventing anything. The second one fills it with one big paste, sized so a single Send counts the fake total past $0.57 — that is the one to use to see the amber heavy-use warning on the meter. Send that big paste twice and the second Send carries the fake total past the $1.00 fake cap — that is the huge-paste overshoot edge, and after it Send is refused dead. You can still edit the text afterwards.</p>
+    <button type="button" id="sendBtn" class="send">Send</button>
+    <p class="hint">Send runs the canned fake answer on this page only: no real model is called, nothing is sent anywhere, and this Send’s fake tokens are counted into the meter above — $0.00 if the your-key door is open. If the fake month total climbs above $0.57, the amber heavy-use warning appears on the meter right after this Send. If the fake month total has reached the $1.00 fake cap, Send is refused dead instead: you get a plain refusal message, the total does not move, and no receipt is written.</p>
+    <p class="msg" id="sendMsg"></p>
+  </section>
+
+  <section class="receipt" id="receipt" hidden>
+    <h2>Receipt</h2>
+    <p id="receiptRoute"></p>
+    <p id="receiptAnswer"></p>
+    <p id="receiptCost"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

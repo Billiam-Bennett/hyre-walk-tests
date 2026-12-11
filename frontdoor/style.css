@@ -1,0 +1,87 @@
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #faf9f6;
+  margin: 0;
+  padding: 1rem;
+}
+main { max-width: 42rem; margin: 0 auto; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.intro { color: #444; }
+.hint { color: #555; font-size: 0.92rem; margin: 0.35rem 0 0.9rem; }
+label { font-weight: 600; display: block; margin-top: 0.5rem; }
+textarea {
+  width: 100%; box-sizing: border-box;
+  font: inherit; padding: 0.5rem; margin-top: 0.25rem;
+  border: 1px solid #bbb; border-radius: 0.4rem; background: #fff;
+}
+button {
+  font: inherit; padding: 0.5rem 0.9rem; margin: 0.2rem 0.4rem 0.2rem 0;
+  border: 1px solid #999; border-radius: 0.4rem; background: #fff; cursor: pointer;
+}
+button:hover { background: #f0f0f0; }
+button.send {
+  display: block; margin-top: 0.6rem;
+  background: #2f5d8a; border-color: #2f5d8a; color: #fff; font-weight: 600;
+}
+button.send:hover { background: #274e75; }
+button.send.capped {
+  background: #9a9a9a; border-color: #9a9a9a; cursor: pointer;
+}
+button.send.capped:hover { background: #8a8a8a; }
+.meter {
+  border: 1px solid #d8c98a; border-radius: 0.5rem;
+  background: #fffdf4; padding: 0.8rem 1rem; margin-bottom: 1.2rem;
+}
+.meter.heavy { border-color: #d8a93a; background: #fff6dc; }
+.meter.capped { border-color: #b03a2e; background: #fdeeec; }
+.meter-label { margin: 0; font-weight: 600; color: #7a5c00; }
+.meter-track {
+  position: relative; height: 1.4rem; margin: 0.6rem 0;
+  background: #e9e7e2; border-radius: 0.4rem; overflow: hidden;
+}
+.meter-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: #5b8dd6; transition: width 0.3s, background 0.3s;
+}
+.meter-fill.heavy { background: #d99a26; }
+.meter-fill.capped { background: #b03a2e; }
+.meter-range {
+  position: absolute; top: 0; bottom: 0; left: 27%; width: 30%;
+  background: rgba(240, 180, 40, 0.45);
+}
+.meter-capmark {
+  position: absolute; top: 0; bottom: 0; left: calc(100% - 3px); width: 3px;
+  background: #b03a2e;
+}
+.meter-numbers { margin: 0.2rem 0; font-weight: 600; }
+.meter-status { margin: 0.2rem 0; }
+.warn {
+  margin: 0.5rem 0 0; padding: 0.45rem 0.6rem;
+  background: #fdf0d5; border: 1px solid #d8a93a; border-radius: 0.4rem;
+  color: #7a5200; font-weight: 600;
+}
+.cap {
+  margin: 0.5rem 0 0; padding: 0.45rem 0.6rem;
+  background: #fde8e6; border: 1px solid #b03a2e; border-radius: 0.4rem;
+  color: #7a1f16; font-weight: 600;
+}
+.mode-line { margin: 0.4rem 0 0; font-weight: 600; color: #2f5d8a; }
+.reload-note {
+  margin: 0.7rem 0 0; padding: 0.45rem 0.6rem;
+  background: #f3efe4; border: 1px dashed #a9a294; border-radius: 0.4rem;
+  color: #555; font-size: 0.92rem;
+}
+.mode { margin-bottom: 1.2rem; }
+.mode-btn.active {
+  background: #2f5d8a; border-color: #2f5d8a; color: #fff; font-weight: 600;
+}
+.mode-btn.active:hover { background: #274e75; }
+.msg { color: #8a2f2f; font-weight: 600; min-height: 1.2em; }
+.receipt {
+  border: 1px solid #ccc; border-radius: 0.5rem;
+  background: #fff; padding: 0.8rem 1rem; margin-top: 1.2rem;
+}
+.receipt p { margin: 0.3rem 0; }
